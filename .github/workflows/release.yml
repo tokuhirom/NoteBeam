@@ -73,7 +73,7 @@ jobs:
           echo "version=${VERSION#v}" >> "$GITHUB_OUTPUT"
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ env.TAG }}
           files: build/bin/NoteBeam_${{ env.TAG }}_darwin_universal.zip
@@ -162,7 +162,7 @@ jobs:
         shell: pwsh
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ env.TAG }}
           files: build/bin/NoteBeam_${{ env.TAG }}_windows_amd64.zip
@@ -205,7 +205,7 @@ jobs:
           tar -czf NoteBeam_${{ env.TAG }}_linux_amd64.tar.gz NoteBeam
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ env.TAG }}
           files: build/bin/NoteBeam_${{ env.TAG }}_linux_amd64.tar.gz
