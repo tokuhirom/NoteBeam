@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.0.24](https://github.com/tokuhirom/NoteBeam/compare/v0.0.23...v0.0.24) - 2026-12-19
+
+- build(deps): bump postcss from 8.5.16 to 8.5.25 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/74
+- build(deps-dev): bump browserslist from 4.28.1 to 4.28.9 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/76
+- build(deps): bump source-map-js from 1.2.1 to 1.2.2 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/78
+- build(deps): bump github.com/labstack/echo/v4 from 4.13.3 to 4.15.3 by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/75
+- build(deps-dev): bump baseline-browser-mapping from 2.9.14 to 2.11.21 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/77
+- build(deps): bump github.com/wailsapp/wails/v2 from 2.11.0 to 2.13.0 by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/80
+- build(deps-dev): bump vite from 8.1.3 to 8.4.4 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/81
+- build(deps-dev): bump @babel/core from 7.28.6 to 7.29.21 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/83
+- build(deps): bump github.com/labstack/echo/v4 from 4.15.3 to 4.16.3 by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/82
+- Run tagpr with GITHUB_TOKEN instead of a GitHub App by @tokuhirom in https://github.com/tokuhirom/NoteBeam/pull/84
+- Add Dependabot version updates for Go, npm and Actions by @tokuhirom in https://github.com/tokuhirom/NoteBeam/pull/85
+- Remove dependabot.yml and keep security updates only by @tokuhirom in https://github.com/tokuhirom/NoteBeam/pull/98
+
 ## [v0.0.23](https://github.com/tokuhirom/NoteBeam/compare/v0.0.22...v0.0.23) - 2026-07-21
 - build(deps): bump golang.org/x/crypto from 0.45.0 to 0.52.0 by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/71
 - build(deps-dev): bump vite and @preact/preset-vite in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/70
