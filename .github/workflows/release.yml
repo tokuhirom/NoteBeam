@@ -4,15 +4,33 @@ on:
   push:
     tags:
       - "v*"
+  # Called from tagpr.yml: a tag pushed with GITHUB_TOKEN does not trigger on.push.tags
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  # Manual recovery when a release fails
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v1.2.3)"
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   build-macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
@@ -32,17 +50,17 @@ jobs:
         working-directory: frontend
 
       - name: Build for macOS (universal)
-        run: wails build -platform darwin/universal -ldflags "-X main.Version=${{ github.ref_name }}"
+        run: wails build -platform darwin/universal -ldflags "-X main.Version=${{ env.TAG }}"
 
       - name: Create zip
         run: |
           cd build/bin
-          zip -r NoteBeam_${{ github.ref_name }}_darwin_universal.zip NoteBeam.app
+          zip -r NoteBeam_${{ env.TAG }}_darwin_universal.zip NoteBeam.app
 
       - name: Calculate checksum
         id: checksum
         run: |
-          SHA256=$(shasum -a 256 build/bin/NoteBeam_${{ github.ref_name }}_darwin_universal.zip | awk '{print $1}')
+          SHA256=$(shasum -a 256 build/bin/NoteBeam_${{ env.TAG }}_darwin_universal.zip | awk '{print $1}')
 
           if [ -z "$SHA256" ]; then
             echo "ERROR: Failed to calculate checksum"
@@ -51,13 +69,14 @@ jobs:
 
           echo "SHA256: $SHA256"
           echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
-          VERSION="${{ github.ref_name }}"
+          VERSION="${TAG}"
           echo "version=${VERSION#v}" >> "$GITHUB_OUTPUT"
 
       - name: Upload to Release
         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
         with:
-          files: build/bin/NoteBeam_${{ github.ref_name }}_darwin_universal.zip
+          tag_name: ${{ env.TAG }}
+          files: build/bin/NoteBeam_${{ env.TAG }}_darwin_universal.zip
 
       - name: Update Homebrew Cask
         env:
@@ -113,6 +132,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
@@ -132,23 +153,26 @@ jobs:
         working-directory: frontend
 
       - name: Build for Windows
-        run: wails build -platform windows/amd64 -ldflags "-X main.Version=${{ github.ref_name }}"
+        run: wails build -platform windows/amd64 -ldflags "-X main.Version=${{ env.TAG }}"
 
       - name: Create zip
         run: |
           cd build/bin
-          Compress-Archive -Path NoteBeam.exe -DestinationPath NoteBeam_${{ github.ref_name }}_windows_amd64.zip
+          Compress-Archive -Path NoteBeam.exe -DestinationPath NoteBeam_${{ env.TAG }}_windows_amd64.zip
         shell: pwsh
 
       - name: Upload to Release
         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
         with:
-          files: build/bin/NoteBeam_${{ github.ref_name }}_windows_amd64.zip
+          tag_name: ${{ env.TAG }}
+          files: build/bin/NoteBeam_${{ env.TAG }}_windows_amd64.zip
 
   build-linux:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
@@ -173,14 +197,15 @@ jobs:
         working-directory: frontend
 
       - name: Build for Linux
-        run: wails build -platform linux/amd64 -tags webkit2_41 -ldflags "-X main.Version=${{ github.ref_name }}"
+        run: wails build -platform linux/amd64 -tags webkit2_41 -ldflags "-X main.Version=${{ env.TAG }}"
 
       - name: Create tar.gz
         run: |
           cd build/bin
-          tar -czf NoteBeam_${{ github.ref_name }}_linux_amd64.tar.gz NoteBeam
+          tar -czf NoteBeam_${{ env.TAG }}_linux_amd64.tar.gz NoteBeam
 
       - name: Upload to Release
         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
         with:
-          files: build/bin/NoteBeam_${{ github.ref_name }}_linux_amd64.tar.gz
+          tag_name: ${{ env.TAG }}
+          files: build/bin/NoteBeam_${{ env.TAG }}_linux_amd64.tar.gz
