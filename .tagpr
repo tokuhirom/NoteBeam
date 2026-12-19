@@ -58,3 +58,6 @@
 	vPrefix = true
 	releaseBranch = main
 	versionFile = frontend/package.json
+	# Immutable Releases: release.yml creates the release as a draft, attaches
+	# every platform build and publishes it last, so tagpr only pushes the tag.
+	release = false
