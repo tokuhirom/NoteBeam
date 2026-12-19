@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.0.25](https://github.com/tokuhirom/NoteBeam/compare/v0.0.24...v0.0.25) - 2026-12-19
+
+- Immutable Releases に対応したリリース手順に変更する by @tokuhirom in https://github.com/tokuhirom/NoteBeam/pull/100
+
 ## [v0.0.24](https://github.com/tokuhirom/NoteBeam/compare/v0.0.23...v0.0.24) - 2026-12-19
 
 - build(deps): bump postcss from 8.5.16 to 8.5.25 in /frontend by @dependabot[bot] in https://github.com/tokuhirom/NoteBeam/pull/74
